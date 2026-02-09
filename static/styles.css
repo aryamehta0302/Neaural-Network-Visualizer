@@ -1,0 +1,648 @@
+/* ===========================================================================
+   MNIST Neural Network Visualizer - Styles (Optimized)
+   
+   A modern, premium design with glassmorphism, smooth animations,
+   and a vibrant dark theme. Optimized for performance.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   CSS Variables (Design Tokens)
+   --------------------------------------------------------------------------- */
+:root {
+    /* Color Palette */
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-card: rgba(25, 25, 55, 0.85);
+    --bg-glass: rgba(255, 255, 255, 0.05);
+
+    /* Accent Colors */
+    --accent-primary: #6366f1;
+    --accent-secondary: #a855f7;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+
+    /* Semantic Colors */
+    --positive: #22c55e;
+    --positive-light: #4ade80;
+    --negative: #f472b6;
+    --negative-light: #f9a8d4;
+    --active: #fbbf24;
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+
+    /* Borders */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-glow: rgba(99, 102, 241, 0.5);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 50%;
+
+    /* Transitions - Use GPU-accelerated properties */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* ---------------------------------------------------------------------------
+   Reset & Base Styles
+   --------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background gradient effect - simplified for performance */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.12) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---------------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------------- */
+.header {
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background: var(--bg-glass);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.title-icon {
+    font-size: 2.2rem;
+    -webkit-text-fill-color: initial;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* ---------------------------------------------------------------------------
+   Main Container - Responsive Three Column Layout
+   --------------------------------------------------------------------------- */
+.main-container {
+    display: grid;
+    grid-template-columns: 320px 1fr 300px;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: calc(100vh - 200px);
+    align-items: start;
+}
+
+/* Tablet layout */
+@media (max-width: 1200px) {
+    .main-container {
+        grid-template-columns: 1fr 1fr;
+        max-width: 900px;
+    }
+
+    .network-panel {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        gap: var(--spacing-sm);
+    }
+
+    .network-panel {
+        order: 2;
+    }
+
+    .prediction-panel {
+        order: 3;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Panel Styles (Glassmorphism Cards)
+   --------------------------------------------------------------------------- */
+.panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+    /* Use transform for GPU acceleration instead of box-shadow animations */
+    will-change: transform;
+    transition: transform var(--transition-normal);
+}
+
+.panel:hover {
+    transform: translateY(-2px);
+}
+
+.panel-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+}
+
+.panel-description {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ---------------------------------------------------------------------------
+   Drawing Canvas
+   --------------------------------------------------------------------------- */
+.drawing-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+#drawingCanvas {
+    width: 260px;
+    height: 260px;
+    background: #000;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    cursor: crosshair;
+    box-shadow: var(--shadow-md);
+    transition: border-color var(--transition-fast);
+    touch-action: none;
+    /* Prevent scrolling on touch */
+}
+
+#drawingCanvas:hover,
+#drawingCanvas:active {
+    border-color: var(--accent-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.button-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform var(--transition-fast), background var(--transition-fast);
+    will-change: transform;
+}
+
+.btn-icon {
+    font-size: 1rem;
+}
+
+.btn-clear {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-clear:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.btn-predict {
+    background: var(--accent-gradient);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-predict:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-predict:active {
+    transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------------
+   AI Vision Preview
+   --------------------------------------------------------------------------- */
+.ai-vision-container {
+    text-align: center;
+    margin-top: auto;
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+}
+
+#pixelCanvas {
+    width: 112px;
+    height: 112px;
+    background: #000;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ---------------------------------------------------------------------------
+   Network Visualization
+   --------------------------------------------------------------------------- */
+.network-panel {
+    min-height: 400px;
+}
+
+.network-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+    width: 100%;
+}
+
+#networkCanvas {
+    width: 100%;
+    max-width: 550px;
+    height: 380px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 18px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.legend-positive {
+    background: var(--positive);
+}
+
+.legend-negative {
+    background: var(--negative);
+}
+
+.legend-active {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--active);
+    box-shadow: 0 0 8px var(--active);
+}
+
+/* ---------------------------------------------------------------------------
+   Prediction Display
+   --------------------------------------------------------------------------- */
+.prediction-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.prediction-display {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.predicted-digit {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glow);
+    transition: transform var(--transition-fast);
+}
+
+.confidence-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Probability Bars
+   --------------------------------------------------------------------------- */
+.probability-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.probability-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.probability-label {
+    width: 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.probability-bar-container {
+    flex: 1;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.probability-bar {
+    height: 100%;
+    background: var(--accent-gradient);
+    border-radius: var(--radius-sm);
+    transition: width var(--transition-normal);
+    min-width: 2px;
+    will-change: width;
+}
+
+.probability-bar.highlighted {
+    background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+.probability-value {
+    width: 45px;
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+   Explanation Section
+   --------------------------------------------------------------------------- */
+.explanation-section {
+    padding: var(--spacing-lg) var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.explanation-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition-normal);
+}
+
+.explanation-card:hover {
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.explanation-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-primary);
+}
+
+.explanation-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.highlight-green {
+    color: var(--positive-light);
+    font-weight: 500;
+}
+
+.highlight-pink {
+    color: var(--negative-light);
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Footer
+   --------------------------------------------------------------------------- */
+.footer {
+    text-align: center;
+    padding: var(--spacing-md);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-glass);
+}
+
+/* ---------------------------------------------------------------------------
+   Animations - Simplified for performance
+   --------------------------------------------------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.4s ease backwards;
+}
+
+.drawing-panel {
+    animation-delay: 0.05s;
+}
+
+.network-panel {
+    animation-delay: 0.1s;
+}
+
+.prediction-panel {
+    animation-delay: 0.15s;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive Adjustments
+   --------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .header {
+        padding: var(--spacing-md);
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .title-icon {
+        font-size: 1.6rem;
+    }
+
+    .main-container {
+        padding: var(--spacing-sm);
+    }
+
+    .panel {
+        padding: var(--spacing-sm);
+    }
+
+    #drawingCanvas {
+        width: 240px;
+        height: 240px;
+    }
+
+    #networkCanvas {
+        height: 320px;
+    }
+
+    .predicted-digit {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

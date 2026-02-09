@@ -1,0 +1,20 @@
+# MNIST Neural Network Visualizer - Dependencies
+# Install with: pip install -r requirements.txt
+
+# Neural Network Framework (CPU only)
+torch
+torchvision
+
+# Web Backend Framework
+flask
+flask-cors
+
+# Visualization
+matplotlib
+
+# Numerical Operations
+numpy
+scipy
+
+# Image Processing
+Pillow
